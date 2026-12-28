@@ -1,12 +1,16 @@
 """Contains the functiontaly for the Culling Games"""
 import json
 import os
+from pathlib import Path
 
 import discord
 
+BASE_DIR = Path(__file__).resolve().parent
+
 def current_rules(info):
     """Displays the current rules"""
-    with open('Information Files\\Rules.txt', encoding="utf-8") as file:
+    rules_file = BASE_DIR / "Information Files" / "Rules.txt"
+    with open(rules_file, encoding="utf-8") as file:
         return_string = ''
         for num, txt in enumerate(file.readlines()):
             return_string += f'{num}. {txt}'
@@ -16,8 +20,9 @@ def view_points(info):
     """View the points"""
     server_name = info.message.guild.name
     filename = f'Information Files\\{server_name}.json'
+    game_members_file = BASE_DIR / "Information Files" / "Game_Members"
 
-    with open('Information Files\\Game_Members.txt', encoding="utf-8") as f:
+    with open(game_members_file, encoding="utf-8") as f:
         game_members = [line.strip('#0\n').capitalize() for line in f.readlines()]
 
     print(game_members)
@@ -74,7 +79,8 @@ def add_rules(info, rule):
         user_info[str(info.message.user.id)]["points"] -= 5
         embed.set_thumbnail(url=info.message.guild.icon)
 
-        with open('Information Files\\Rules.txt', encoding="utf-8") as file:
+        rules_file = BASE_DIR / "Information Files" / "Rules.txt"
+        with open(rules_file, encoding="utf-8") as file:
             file.write(f'{rule}\n')
 
         info.return_message = embed

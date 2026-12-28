@@ -3,8 +3,10 @@ import os
 import json
 import random
 import discord
+from pathlib import Path
 
 NON_RATIO_CHANNEL = {"vent-advice-channel"}
+BASE_DIR = Path(__file__).resolve().parent
 
 def ratio(info):
     """Random chance to rely with ratio to a message"""
@@ -47,7 +49,8 @@ def ratio(info):
                 "player": 0
             }
 
-        with open('Information Files\\Game_Members.txt', encoding="utf-8") as f:
+        game_members_file = BASE_DIR / "Information Files" / "client.txt"
+        with open(game_members_file, encoding="utf-8") as f:
             game_members = [line.strip('\n') for line in f.readlines()]
 
         print(user_name)
