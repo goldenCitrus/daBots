@@ -54,7 +54,7 @@ def view_points(info):
             )
 
     info.return_message = embed
-    
+
 def add_rules(info, rule):
     """Add a rule to the culling games"""
     server_name = info.message.guild.name
@@ -92,11 +92,27 @@ def add_rules(info, rule):
 
 def join_the_game(info):
     """Allows users to join the game"""
-    with open('Information Files\\Game_Members.txt', encoding="utf-8") as file:
-        player_list = [line.strip() for line in file.readlines()]
-    if str(info.message.user) not in player_list:
-        with open('Information Files\\Game_Members.txt', encoding="utf-8") as file:
-            file.write(f'{info.message.user}\n')
+    filename = f'Information Files\\{info.message.guild.name}.json'
+
+    user_id = str(info.message.user.id)
+    user_name = info.message.user.name
+
+    if os.path.exists(filename):
+        with open(filename, encoding="utf-8") as f:
+            board = json.load(f)
+    else:
+        board = {}
+
+    if not user_id in board:
+        board[user_id] = {
+            "name": user_name,
+            "ratio": 0,
+            "points": 0,
+            "penalty": 0,
+            "player": 1
+        }
+    elif user_id in board and board[user_id]["player"] == 0:
+        board[user_id]["player"] = 1
         info.return_message = 'was added to the Game'
     else:
         info.return_message = "you can't join twice"

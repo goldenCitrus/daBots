@@ -1,6 +1,7 @@
 """Code to run the dicord bot client, references the other files to run the functions"""
 import time
 import discord
+import random
 from discord.ext import commands
 
 import culling_game
@@ -87,13 +88,17 @@ async def on_message(message):
     """Checks a sent message for Ratio, IHKH and Fish"""
     if message.author == client.user:
         return
+
     info = information.Information(message, client=client, botid=BOTID)
+
     ratio.ratio(info)
     if info.return_message != '':
         await message.channel.send(f"{info.return_message}")
+
     fish.has_fish(info)
     if info.return_message == 'Fish Found':
         await message.channel.send('https://tenor.com/view/fish-spin-sha-gif-26863370')
+
     if (time.time() - client.last_ihkh) > IHKR_COOLDOWN:
         ihkh.ihkh(info)
         client.last_ihkh = time.time()
@@ -101,6 +106,15 @@ async def on_message(message):
             await message.add_reaction('<:feetChan:1047798934594146335>')
         elif info.is_ihkh:
             await message.channel.send(f"{message.author.mention} {info.return_message}")
+
+@client.event
+async def on_message_delete(message):
+    """When someone deletes a message the bot react's"""
+    reactions = [f"{message.author.mention} did you just delete that?",
+                "I saw that... you disgusting pervert"]
+    if message.author == client.user:
+        return
+    await message.channel.send(reactions[random.randint(0,1)], delete_after=5.0)
 
 if __name__ == "__main__":
     main()

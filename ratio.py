@@ -15,7 +15,9 @@ def ratio(info):
     user_name = info.message.author.name.capitalize()
 
     #Condtions
-    send_ratio = random.randint(0,1) == 1
+    num = random.randint(0,75)
+    send_ratio = num == 30
+    print(num)
     shiny_message = random.randint(0,4080) == 4000
     is_user_bot = user_id != str(info.botid)
     valid_channel = info.message.channel.name not in NON_RATIO_CHANNEL
@@ -50,7 +52,7 @@ def ratio(info):
 
         print(user_name)
         print(game_members)
-        if user_name.strip() in game_members:
+        if board[user_id]['player']:
             board[user_id]["points"] += 1
 
         # Sort leaderboard
