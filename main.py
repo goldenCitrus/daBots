@@ -1,6 +1,7 @@
 """Code to run the dicord bot client, references the other files to run the functions"""
 import time
 import discord
+from pathlib import Path
 import random
 from discord.ext import commands
 
@@ -18,7 +19,9 @@ GUILD_ID = discord.Object(id=1008443588344025089)
 
 def main():
     """Runs file"""
-    with open('Information Files\\client.txt', encoding="utf-8") as file:
+    BASE_DIR = Path(__file__).resolve().parent
+    client_file = BASE_DIR / "Information Files" / "client.txt"
+    with open(client_file, encoding="utf-8") as file:
         token = file.read().strip()
         client.run(f'{token}')
 
