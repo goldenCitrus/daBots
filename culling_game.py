@@ -19,15 +19,15 @@ def current_rules(info):
 def view_points(info):
     """View the points"""
     server_name = info.message.guild.name
-    filename = f'Information Files\\{server_name}.json'
+    json_file = BASE_DIR / "Information Files" / f"{server_name}.json"
     game_members_file = BASE_DIR / "Information Files" / "Game_Members"
 
     with open(game_members_file, encoding="utf-8") as f:
         game_members = [line.strip('#0\n').capitalize() for line in f.readlines()]
 
     print(game_members)
-    if os.path.exists(filename):
-        with open(filename, encoding="utf-8") as f:
+    if os.path.exists(json_file):
+        with open(json_file, encoding="utf-8") as f:
             board = json.load(f)
     else:
         board = {}
