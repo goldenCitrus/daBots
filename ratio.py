@@ -76,10 +76,10 @@ def ratio(info):
 def leaderboard(info):
     """Display's a leaderboard of ratioed users"""
     server_name = info.message.guild.name
-    filename = f'Information Files\\{server_name}.json'
+    json_file = BASE_DIR / "Information Files" / f"{server_name}.json"
 
-    if os.path.exists(filename):
-        with open(filename, encoding="utf-8") as f:
+    if os.path.exists(json_file):
+        with open(json_file, encoding="utf-8") as f:
             board = json.load(f)
     else:
         board = {}
