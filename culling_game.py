@@ -13,7 +13,7 @@ def current_rules(info):
     with open(rules_file, encoding="utf-8") as file:
         return_string = ''
         for num, txt in enumerate(file.readlines()):
-            return_string += f'{num}. {txt}'
+            return_string += f'{num}. {txt}'                                     
         info.return_message = return_string
 
 def view_points(info):
@@ -63,10 +63,10 @@ def view_points(info):
 def add_rules(info, rule):
     """Add a rule to the culling games"""
     server_name = info.message.guild.name
-    filename = f'Information Files\\{server_name}.json'
+    json_file = BASE_DIR / "Information Files" / f"{server_name}.json"
 
-    if os.path.exists(filename):
-        with open(filename, encoding="utf-8") as f:
+    if os.path.exists(json_file):
+        with open(json_file, encoding="utf-8") as f:
             user_info = json.load(f)
     else:
         user_info = {}
@@ -85,7 +85,7 @@ def add_rules(info, rule):
 
         info.return_message = embed
 
-        with open(filename, encoding="utf-8") as f:
+        with open(json_file, encoding="utf-8") as f:
             json.dump(user_info, f, indent=4)
     else:
         embed = discord.Embed(
@@ -98,13 +98,13 @@ def add_rules(info, rule):
 
 def join_the_game(info):
     """Allows users to join the game"""
-    filename = f'Information Files\\{info.message.guild.name}.json'
+    json_file = BASE_DIR / "Information Files" / f"{info.message.guild.name}.json"
 
     user_id = str(info.message.user.id)
     user_name = info.message.user.name
 
-    if os.path.exists(filename):
-        with open(filename, encoding="utf-8") as f:
+    if os.path.exists(json_file):
+        with open(json_file, encoding="utf-8") as f:
             board = json.load(f)
     else:
         board = {}
