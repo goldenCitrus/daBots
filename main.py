@@ -15,7 +15,7 @@ import ratio
 #Change Bot Id to own bot
 BOTID = 177504009748217856
 IHKR_COOLDOWN = 500
-GUILD_ID = discord.Object(id=1008443588344025089)
+#GUILD_ID = discord.Object(id=1008443588344025089)
 
 def main():
     """Runs file"""
@@ -35,50 +35,53 @@ class Client(commands.Bot):
         """Runs the syncing to the server"""
         print(f'Logged on as {self.user}!')
         try:
-            guild = discord.Object(id=1008443588344025089)
-            synced = await self.tree.sync(guild=guild)
-            print(f'Synced {len(synced)} commands to guild {guild.id}')
+            await self.tree.sync()
         except RuntimeError as e:
             print(f'Error syncing commands(RuntimeError): {e}')
         except TypeError as e:
             print(f'Error syncing commands(TypeError): {e}')
         except NameError as e:
             print(f'Error syncing commands(NameError): {e}')
+        for guild in client.guilds:
+            print(guild)
+            #channels = guild.channels
+            #if "check-in" not in channels:
+            #   await guild.create_text_channel("check-in")
 
 #Establish the Client for the Discord Bot
 intents = discord.Intents.default()
 intents.message_content = True
 client = Client(command_prefix="!", intents=intents)
 
-@client.tree.command(name='rule_add', description="Add a rule to the game", guild=GUILD_ID,)
+@client.tree.command(name='rule_add', description="Add a rule to the game")
 async def ruleadd(interaction: discord.Interaction, ctx: str):
     """Culling Game feature, allows for rules to be added"""
     info = information.Information(interaction,client)
     culling_game.add_rules(info,ctx)
     await interaction.response.send_message(embed=info.return_message)
 
-@client.tree.command(name='points', description="View the point standings", guild=GUILD_ID)
+@client.tree.command(name='points', description="View the point standings")
 async def points_leaderboard(interaction: discord.Interaction):
     """Culling Game feature, prints a leaderboard of points"""
     info = information.Information(interaction,client)
     culling_game.view_points(info)
     await interaction.response.send_message(embed=info.return_message)
 
-@client.tree.command(name='leaderboard', description="View the ratio leaderboard", guild=GUILD_ID)
+@client.tree.command(name='leaderboard', description="View the ratio leaderboard")
 async def ratio_leaderboard(interaction: discord.Interaction):
     """Ratio Feature, View the ratio leaderboard"""
     info = information.Information(interaction,client)
     ratio.leaderboard(info)
     await interaction.response.send_message(embed=info.return_message)
 
-@client.tree.command(name='rules', description="View the Culling Game Rules", guild=GUILD_ID)
+@client.tree.command(name='rules', description="View the Culling Game Rules")
 async def rules(interaction: discord.Interaction):
     """Culling Game feature, allows for rules to be viewed"""
     info = information.Information(interaction,client)
     culling_game.current_rules(info)
     await interaction.response.send_message(info.return_message)
 
-@client.tree.command(name='join', description="Join the Culling Game Rules", guild=GUILD_ID)
+@client.tree.command(name='join', description="Join the Culling Game Rules")
 async def join(interaction: discord.Interaction):
     """Culling Game feature, allows for new members to join"""
     info = information.Information(interaction,client)

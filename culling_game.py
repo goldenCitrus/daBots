@@ -13,14 +13,14 @@ def current_rules(info):
     with open(rules_file, encoding="utf-8") as file:
         return_string = ''
         for num, txt in enumerate(file.readlines()):
-            return_string += f'{num}. {txt}'                                     
+            return_string += f'{num}. {txt}'                                 
         info.return_message = return_string
 
 def view_points(info):
     """View the points"""
     server_name = info.message.guild.name
     json_file = BASE_DIR / "Information Files" / f"{server_name}.json"
-    game_members_file = BASE_DIR / "Information Files" / "Game_Members"
+    game_members_file = BASE_DIR / "Information Files" / "Game_Members.txt"
 
     with open(game_members_file, encoding="utf-8") as f:
         game_members = [line.strip('#0\n').capitalize() for line in f.readlines()]

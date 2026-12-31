@@ -10,7 +10,8 @@ BASE_DIR = Path(__file__).resolve().parent
 
 def ratio(info):
     """Random chance to rely with ratio to a message"""
-    filename = f'Information Files\\{info.message.guild.name}.json'
+    filename = f'{info.message.guild.name}.json'
+    filepath = f'Information Files\\{filename}'
 
     #User Info
     user_id = str(info.message.author.id)
@@ -25,8 +26,8 @@ def ratio(info):
     valid_channel = info.message.channel.name not in NON_RATIO_CHANNEL
 
     # Load leaderboard
-    if os.path.exists(filename):
-        with open(filename, encoding="utf-8") as f:
+    if os.path.exists(filepath):
+        with open(filepath, encoding="utf-8") as f:
             board = json.load(f)
     else:
         board = {}
@@ -65,7 +66,7 @@ def ratio(info):
             reverse=True
         ))
 
-        with open(filename, mode="w", encoding="utf-8") as f:
+        with open(filepath, mode="w", encoding="utf-8") as f:
             json.dump(board, f, indent=4)
 
         return
