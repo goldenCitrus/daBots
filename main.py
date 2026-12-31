@@ -87,7 +87,7 @@ async def join(interaction: discord.Interaction):
     info = information.Information(interaction,client)
     culling_game.join_the_game(info)
     message = str(interaction.user).capitalize()
-    await interaction.response.send_message(f'{message[:-2]} {info.return_message}')
+    await interaction.response.send_message(f'{message} {info.return_message}')
 
 @client.event
 async def on_message(message):
