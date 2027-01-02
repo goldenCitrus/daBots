@@ -11,12 +11,10 @@ def ihkh(info):
     split_message = no_punct.split()
 
     valid_channel = not str(info.message.channel) in NON_IHKR_CHANNEL
-
-    if info.message.author.id == 186239130596933632:
-        info.chandler = True
-
+    num = random.randint(0,2)
+    send_ihkr = num == 1
     # I hardly know her command
-    if len(message_str) < 150 and valid_channel:
+    if len(message_str) < 150 and valid_channel and send_ihkr:
         banned_words = ["boomer", "chandler"]
         er_words = []
         for i in split_message:

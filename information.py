@@ -7,5 +7,4 @@ class Information:
         self.botid = botid
 
         self.return_message = ''
-        self.chandler = False
         self.is_ihkh = False
