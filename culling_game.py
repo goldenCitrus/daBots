@@ -25,7 +25,6 @@ def view_points(info):
     with open(game_members_file, encoding="utf-8") as f:
         game_members = [line.strip('#0\n').capitalize() for line in f.readlines()]
 
-    print(game_members)
     if os.path.exists(json_file):
         with open(json_file, encoding="utf-8") as f:
             board = json.load(f)

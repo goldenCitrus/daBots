@@ -42,7 +42,6 @@ class Client(commands.Bot):
             print(f'Error syncing commands(TypeError): {e}')
         except NameError as e:
             print(f'Error syncing commands(NameError): {e}')
-        
 
 #Establish the Client for the Discord Bot
 intents = discord.Intents.default()
@@ -104,9 +103,7 @@ async def on_message(message):
     if (time.time() - client.last_ihkh) > IHKR_COOLDOWN:
         ihkh.ihkh(info)
         client.last_ihkh = time.time()
-        if info.chandler and info.is_ihkh:
-            await message.add_reaction('<:feetChan:1047798934594146335>')
-        elif info.is_ihkh:
+        if info.is_ihkh:
             await message.channel.send(f"{message.author.mention} {info.return_message}")
 
 @client.event
@@ -141,7 +138,7 @@ async def on_message_delete(message):
                 "I saw that... you disgusting pervert"]
     if message.author == client.user:
         return
-    await message.channel.send(reactions[random.randint(0,1)], delete_after=4.0)
+    await message.channel.send(reactions[random.randint(0,1)], delete_after=3.0)
 
 if __name__ == "__main__":
     main()
