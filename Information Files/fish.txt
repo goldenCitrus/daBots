@@ -66,6 +66,7 @@ pompano
 pufferfish
 ray
 redfish
+rhinecanthus
 rockfish
 sailfish
 salmon

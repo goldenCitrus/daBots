@@ -13,13 +13,13 @@ import ratio
 
 #Establish bot Id so bot doesnt respond to itself
 #Change Bot Id to own bot
+BASE_DIR = Path(__file__).resolve().parent
 BOTID = 177504009748217856
-IHKR_COOLDOWN = 500
+IHKR_COOLDOWN = 900
 #GUILD_ID = discord.Object(id=1008443588344025089)
 
 def main():
     """Runs file"""
-    BASE_DIR = Path(__file__).resolve().parent
     client_file = BASE_DIR / "Information Files" / "client.txt"
     with open(client_file, encoding="utf-8") as file:
         token = file.read().strip()
@@ -42,11 +42,7 @@ class Client(commands.Bot):
             print(f'Error syncing commands(TypeError): {e}')
         except NameError as e:
             print(f'Error syncing commands(NameError): {e}')
-        for guild in client.guilds:
-            print(guild)
-            #channels = guild.channels
-            #if "check-in" not in channels:
-            #   await guild.create_text_channel("check-in")
+        
 
 #Establish the Client for the Discord Bot
 intents = discord.Intents.default()
@@ -114,13 +110,38 @@ async def on_message(message):
             await message.channel.send(f"{message.author.mention} {info.return_message}")
 
 @client.event
+async def on_raw_reaction_add(payload: discord.RawReactionActionEvent):
+    """check-in code"""
+    channel = client.get_channel(payload.channel_id)
+    if payload.emoji.name == '✅' and str(channel) == 'check-in':
+        guild = client.get_guild(payload.guild_id)
+        role = discord.utils.get(guild.roles, name='checked in')
+        if role is None:
+            role = await guild.create_role(
+                name='checked in',
+                color=discord.Colour(0xFFA500)
+                )
+        target_member = await guild.fetch_member(payload.user_id)
+        await target_member.add_roles(role)    
+
+@client.event
+async def on_raw_reaction_remove(payload: discord.RawReactionActionEvent):
+    """check-in code remove"""
+    channel = client.get_channel(payload.channel_id)
+    if payload.emoji.name == '✅' and str(channel) == 'check-in':
+        guild = client.get_guild(payload.guild_id)
+        role = discord.utils.get(guild.roles, name='checked in')
+        target_member = await guild.fetch_member(payload.user_id)
+        await target_member.remove_roles(role, reason='Removed by Conher')
+
+@client.event
 async def on_message_delete(message):
     """When someone deletes a message the bot react's"""
     reactions = [f"{message.author.mention} did you just delete that?",
                 "I saw that... you disgusting pervert"]
     if message.author == client.user:
         return
-    await message.channel.send(reactions[random.randint(0,1)], delete_after=5.0)
+    await message.channel.send(reactions[random.randint(0,1)], delete_after=4.0)
 
 if __name__ == "__main__":
     main()
